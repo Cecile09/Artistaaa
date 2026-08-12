@@ -1,0 +1,27 @@
+<h1>Lista de Artistas</h1>
+
+<a href="/artistas/cadastrar">Cadastrar Artista</a>
+
+<hr>
+
+<ul>
+  {{#each artistas}}
+    <li>
+      <strong>{{this.nome}}</strong> - {{#if this.anoDeNascimento}}{{this.anoDeNascimento}}{{else}}-{{/if}} 
+      - {{#if this.emAtividade}}Em atividade{{else}}Inativo{{/if}}
+      <br>
+      {{#if this.foto}}
+        <img src="{{this.foto}}" alt="Foto de {{this.nome}}" style="max-width:150px;max-height:150px" />
+      {{/if}}
+      <br>
+      <a href="/artistas/{{this.id}}">Ver</a>
+      |
+      <a href="/artistas/{{this.id}}/editar">Editar</a>
+      |
+      <form action="/artistas/{{this.id}}?_method=DELETE" method="POST" style="display:inline">
+        <button type="submit">Excluir</button>
+      </form>
+    </li>
+  {{/each}}
+
+</ul>

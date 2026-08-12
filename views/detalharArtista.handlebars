@@ -1,0 +1,18 @@
+<h1>Detalhes do Artista</h1>
+
+<h2>{{artista.nome}}</h2>
+
+<p>
+  <strong>Ano de Nascimento:</strong> {{#if artista.anoDeNascimento}}{{artista.anoDeNascimento}}{{else}}-{{/if}}
+</p>
+
+<p>
+  <strong>Em atividade:</strong> {{#if artista.emAtividade}}Sim{{else}}Não{{/if}}
+</p>
+
+{{#if artista.foto}}
+  <img src="{{artista.foto}}" alt="Foto de {{artista.nome}}" style="max-width:300px;max-height:300px">
+{{/if}}
+
+<br>
+<a href="/artistas">Voltar</a>
